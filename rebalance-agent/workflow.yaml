@@ -1,0 +1,20 @@
+# Deploy targets. The workflow name, the WASM built by `make build` (Docker) and the config file make up the
+# workflow ID, so these must not change for verification.
+production-g2:
+  user-workflow:
+    workflow-name: "shadow-rebalance-g2"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./wasm/workflow.wasm"
+    config-path: "./config.production-g2.json"
+    secrets-path: ""
+
+production-base:
+  user-workflow:
+    workflow-name: "shadow-rebalance-base"
+    deployment-registry: "private"
+  workflow-artifacts:
+    workflow-path: "./wasm/workflow.wasm"
+    config-path: "./config.production-base.json"
+    secrets-path: ""
+
