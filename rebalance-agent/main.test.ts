@@ -1,6 +1,6 @@
 // bun test — pure pieces of the workflow (no CRE runtime needed).
 import { describe, expect, test } from "bun:test";
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { encodeAbiParameters } from "viem";
 import { REPORT_ABI, normalise } from "./report";
 
@@ -34,7 +34,9 @@ describe("report ABI", () => {
       endPrice: 98n * 10n ** 25n,
       duration: 3600n,
     }]);
-    writeFileSync("../../../evm/test/fixtures/cre_report.hex", hex);
+    // In the full repository this fixture feeds the Solidity receiver's decode test (evm/test); here it is skipped.
+    const fixtures = "../../../evm/test/fixtures";
+    if (existsSync(fixtures)) writeFileSync(`${fixtures}/cre_report.hex`, hex);
     expect(hex.startsWith("0x")).toBe(true);
   });
 });
