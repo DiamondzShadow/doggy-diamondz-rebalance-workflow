@@ -111,3 +111,9 @@ export function worthSending<T extends { valueUsd: bigint; sellAmount: bigint; a
   const min = BigInt(Math.round(minLotUsd * 1e6)) * 10n ** 12n; // 1e18 dollars
   return plans.filter((x) => (x.sellAmount > 0n ? (x.valueUsd * x.amount) / x.sellAmount : 0n) >= min);
 }
+
+/** Phase 0 (owner 12-19): is the basket worth less than `minNavUsd` (1e18-dollar holdings)? Then no routine reshuffle
+ *  can be filled for more than its gas, and only the ratchet's cuts into dollars are sent. 0 turns it off. */
+export function belowNavFloor(holdings: { valueUsd: bigint }[], minNavUsd: number): boolean {
+  return holdings.reduce((a, h) => a + h.valueUsd, 0n) < BigInt(Math.round(minNavUsd * 1e6)) * 10n ** 12n;
+}

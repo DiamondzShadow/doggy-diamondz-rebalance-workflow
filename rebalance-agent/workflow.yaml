@@ -3,7 +3,7 @@
 production-g2:
   user-workflow:
     workflow-name: "shadow-rebalance-g2"
-    deployment-registry: "private"
+    deployment-registry: "onchain:ethereum-mainnet"
   workflow-artifacts:
     workflow-path: "./wasm/workflow.wasm"
     config-path: "./config.production-g2.json"
@@ -12,7 +12,7 @@ production-g2:
 production-base:
   user-workflow:
     workflow-name: "shadow-rebalance-base"
-    deployment-registry: "private"
+    deployment-registry: "onchain:ethereum-mainnet"
   workflow-artifacts:
     workflow-path: "./wasm/workflow.wasm"
     config-path: "./config.production-base.json"

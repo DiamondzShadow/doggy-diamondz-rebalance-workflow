@@ -1,9 +1,13 @@
 # CRE project settings. RPC URLs are only used to simulate or deploy; they are not part of the workflow ID.
 production-g2:
   rpcs:
+    - chain-name: ethereum-mainnet   # the Workflow Registry lives here
+      url: https://ethereum-rpc.publicnode.com
     - chain-name: ethereum-mainnet-arbitrum-1
       url: https://arb1.arbitrum.io/rpc
 production-base:
   rpcs:
+    - chain-name: ethereum-mainnet   # the Workflow Registry lives here
+      url: https://ethereum-rpc.publicnode.com
     - chain-name: ethereum-mainnet-base-1
       url: https://mainnet.base.org

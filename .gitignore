@@ -1,0 +1,6 @@
+.env*
+!.env.public
+.cre/
+node_modules/
+wasm/
+*.b64

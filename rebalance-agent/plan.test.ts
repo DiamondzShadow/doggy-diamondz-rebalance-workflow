@@ -20,3 +20,12 @@ test("a zero minimum keeps every lot (the old behavior)", () => {
   expect(worthSending([lot(0.0002)], 0).length).toBe(1);
   expect(E18 > 0n).toBe(true);
 });
+
+test("belowNavFloor: under $7 of holdings only cuts go; 0 turns it off", async () => {
+  const { belowNavFloor } = await import("./plan");
+  const usd = (n: number) => ({ valueUsd: BigInt(Math.round(n * 1e6)) * 10n ** 12n });
+  expect(belowNavFloor([usd(2.96), usd(1.2)], 7)).toBe(true); // Global Growth, $4.16
+  expect(belowNavFloor([usd(2.96), usd(2.9), usd(3.53)], 7)).toBe(false); // Base Growth, $9.39
+  expect(belowNavFloor([usd(7)], 7)).toBe(false);
+  expect(belowNavFloor([usd(0.01)], 0)).toBe(false);
+});

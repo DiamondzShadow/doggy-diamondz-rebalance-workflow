@@ -11,10 +11,10 @@ TypeScript, built with the CRE TypeScript SDK (`@chainlink/cre-sdk` 1.23.0).
 
 | Workflow | Chain | Workflow ID | Receiver |
 |---|---|---|---|
-| `shadow-rebalance-g2` | Arbitrum One | `008173ac4e324747c2d4c9d3dab4f4604ff0451b69d7f0b6a7d083aece951b3a` | `0x0a190a2A874A72011844BcFce4F6492204343209` |
-| `shadow-rebalance-base` | Base | `00e54c50d20596dd2d95a1e6b51e99bf9153ce4b0500ad40ae312a40cb2811ef` | `0x09d21F24Ba61328696E6071BcFEc4CE6847F38B6` |
+| `shadow-rebalance-g2` | Arbitrum One | `008010c04a469469a9ac72e54d62b918ee0a25598683bd01d57fa3c5893c58b0` | `0x0a190a2A874A72011844BcFce4F6492204343209` |
+| `shadow-rebalance-base` | Base | `00a3ec850050b1a233b81f000ae82bfc92bdc237edccf66317e73f2cefc30b6f` | `0x09d21F24Ba61328696E6071BcFEc4CE6847F38B6` |
 
-Workflow owner: `0x99c516870b1532d6A0d8a078653755d5C6e48362`.
+Workflow owner: `0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3`.
 
 ## Verify a workflow ID
 
@@ -22,8 +22,8 @@ The build is reproducible: `make build` compiles `rebalance-agent/main.ts` to WA
 by digest (`oven/bun` 1.3.5), from the committed `bun.lock`. You need the CRE CLI, Docker and `make`; no login.
 
 ```sh
-cre workflow hash rebalance-agent --public_key 0x99c516870b1532d6A0d8a078653755d5C6e48362 --target production-g2
-cre workflow hash rebalance-agent --public_key 0x99c516870b1532d6A0d8a078653755d5C6e48362 --target production-base
+cre workflow hash rebalance-agent --public_key 0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3 --target production-g2
+cre workflow hash rebalance-agent --public_key 0xC5D133296E17BA25DF0409a6C31607bf3B78e3e3 --target production-base
 ```
 
 The `Workflow hash` printed for each target matches the workflow ID above, and the ID each receiver expects on

@@ -32,7 +32,7 @@ import {
 import { decodeFunctionResult, encodeAbiParameters, encodeFunctionData, parseAbi, zeroAddress, type Address, type Hex } from "viem";
 import { z } from "zod";
 import { MARK_ABI, REPORT_ABI, normalise } from "./report";
-import { actualWeights, auctionPrices, planAuctions, sizedLots, worthSending, type Holding } from "./plan";
+import { actualWeights, auctionPrices, belowNavFloor, planAuctions, sizedLots, worthSending, type Holding } from "./plan";
 import { lineupShouldStart, maxDrift, sameWeights, validateProposal, type Policy, type Weight } from "./policy";
 import { closesBefore, exposure, nextMark, targetWeights, trendRatioBps, worthRecording, type MarkState } from "./ratchet";
 
@@ -112,6 +112,8 @@ const shared = {
     .optional(),
   sellHaircutBps: z.number().int().min(0).max(500), // shave the planned auction size so a price tick can't push it over the on-chain cap
   minLotUsd: z.number().min(0).max(1000).optional(), // no auction for a lot worth less (default $1): see plan.ts worthSending
+  // no routine reshuffle on a basket worth less (default $7; 0 = off): only the ratchet's cuts into dollars go there
+  minNavUsd: z.number().min(0).max(1_000_000).optional(),
   policy: policySchema,
 };
 
@@ -681,7 +683,12 @@ const runOne = (runtime: Runtime<Config>, cfg: Config): string => {
     const toDollar = (x: { buy: string }) => !!rc && x.buy === lc(rc.dollar);
     // a cut into dollars needs only $0.10 (under that it costs more gas to open than it protects)
     const keptCuts = new Set(worthSending(sized.filter(toDollar), 0.1));
-    const kept = new Set(worthSending(sized.filter((x) => !toDollar(x)), minLotUsd));
+    // Phase 0 (owner 12-19): under minNavUsd of basket value no fill can pay its gas, so only those cuts go (the
+    // agent's lotsWorthSending applies the same rule on the VM)
+    const minNavUsd = cfg.minNavUsd ?? 7;
+    const small = belowNavFloor(holdings, minNavUsd);
+    if (small) runtime.log(`basket worth under $${minNavUsd}: only cuts into dollars are sent`);
+    const kept = new Set(small ? [] : worthSending(sized.filter((x) => !toDollar(x)), minLotUsd));
     const plans = sized.filter((x) => keptCuts.has(x) || kept.has(x));
     if (sized.length > plans.length) runtime.log(`${sized.length - plans.length} planned lot(s) under $${minLotUsd}: not sent`);
     // New targets with nothing to sell would start a rebalance that no auction can carry out, and the basket
